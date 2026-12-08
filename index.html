@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Omia prototype</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE everyday: a product demo handed to a reviewer
+   IDEA the real app on a phone, with a short printed card beside it
+   PICTURE the running app itself, in a phone-sized frame
+   COLOUR app ground #eef3f2, ink #15211f, teal #14a394 (the app's own tokens)
+   TYPE system sans, as in the app
+   LAYOUT laptop: phone frame centred, guide card to its left; phone: app full screen */
+:root{color-scheme:light;padding:0!important}
+html,body{height:100%;margin:0}
+html{overflow:hidden;background:#eef3f2}
+body{overflow:hidden;background:#f5f8f8;color:#15211f;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+#root{display:flex;height:100%;flex:1}
+.guide{display:none}
+html.framed{background:radial-gradient(1200px 700px at 30% 20%,#dff2ec,#eef3f2 60%)}
+html.framed body{position:relative;width:390px;height:var(--frame-h,844px);margin:calc((100vh - var(--frame-h,844px))/2) auto 0;transform:translateZ(0);overflow:visible;border-radius:40px;box-shadow:0 0 0 10px #15211f,0 30px 80px rgba(18,40,36,.28);left:150px}
+html.framed #root{border-radius:40px;overflow:hidden}
+html.framed .guide{display:block;position:absolute;top:50%;right:calc(100% + 64px);width:300px;transform:translateY(-50%)}
+.guide h1{font-size:34px;line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;color:#0b766a;font-weight:800}
+.guide .tag{display:inline-block;background:#e1f1ee;color:#0b766a;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;margin-bottom:18px}
+.guide ol{margin:0 0 18px;padding-left:20px}
+.guide li{margin-bottom:10px}
+.guide p{margin:0 0 10px;color:#5f706d;font-size:13.5px}
+.guide b{color:#15211f}
+</style>
+<aside class="guide">
+<h1>Omia</h1>
+<span class="tag">Prototype &middot; all results are simulated</span>
+<ol>
+<li><b>Try a sample scan.</b> Open the Scan tab. A grey illustrated figure stands in for your face; no camera is used.</li>
+<li><b>Read the results</b> and add recommended products to your routine.</li>
+<li><b>Check off today's routine</b> on Home, then open <b>Progress</b> to see five weeks of simulated change.</li>
+</ol>
+<p>Nothing is uploaded or saved. Reload the page to start over.</p>
+<p>On a phone, open the same link to use it full screen.</p>
+</aside>
+<div id="root"></div>
+<script>
+{
+  const wide = window.matchMedia('(min-width: 860px) and (min-height: 660px)').matches;
+  if (wide) {
+    const W = 390;
+    const frameH = () => Math.min(844, window.innerHeight - 48);
+    const root = document.documentElement;
+    root.classList.add('framed');
+    const setH = () => root.style.setProperty('--frame-h', frameH() + 'px');
+    setH();
+    window.addEventListener('resize', setH);
+    const fake = {
+      get width() { return W; },
+      get height() { return frameH(); },
+      scale: 1, offsetLeft: 0, offsetTop: 0, pageLeft: 0, pageTop: 0,
+      addEventListener: (t, f, o) => window.addEventListener(t, f, o),
+      removeEventListener: (t, f, o) => window.removeEventListener(t, f, o),
+    };
+    try { Object.defineProperty(window, 'visualViewport', { configurable: true, get: () => fake }); } catch (e) {}
+  }
+}
+</script>
+<script src="./j/index-924ac76138e1c29fef27a883b73145ed.js" defer></script>
+
+</html>
