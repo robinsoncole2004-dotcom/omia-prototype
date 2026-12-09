@@ -1,0 +1,22 @@
+Vendored MediaPipe Face Landmarker for the web prototype's tracked scan (specs/web-prototype, phase 3).
+Served from the Pages site at ./mp/ by scripts/web-prototype/build.mjs. Loaded at runtime on web only
+(src/components/scan/WebcamTrackerView.web.tsx). Not an npm dependency; never in native bundles.
+Everything runs locally in the browser: no camera frame leaves the device for tracking.
+
+Package: @mediapipe/tasks-vision 0.10.21 (npm, published 2025-02-06), license Apache-2.0
+  tarball sha256 343736570f433c0100ffc360dbe70f09cc502a5fc573f5cd95954692edc9cfde
+  npm dist.shasum b78df074763e0c7fdf8606c60121d65c9199bbf6
+  vision_bundle.mjs               137735 B  sha256 40f4123dfcd75cfa58add046919cc6f52fde66f009ff582997c09ba54c6ba27c
+  wasm/vision_wasm_internal.js    204284 B  sha256 4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb
+  wasm/vision_wasm_internal.wasm 9574032 B  sha256 f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7
+  (The no-SIMD wasm pair is deliberately not vendored: browsers without WebAssembly SIMD, e.g. Safari
+  before 16.4, get the "unsupported" fallback to Guided mode instead of another 9.6 MB.)
+
+Model: face_landmarker.task (float16, version 1)
+  https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+  3758596 B  sha256 64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff
+
+LICENSE: Apache License 2.0 text from https://raw.githubusercontent.com/google-ai-edge/mediapipe/v0.10.21/LICENSE
+  (the npm package ships no LICENSE file)  sha256 8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8
+
+Total vendored: about 13.7 MB.
